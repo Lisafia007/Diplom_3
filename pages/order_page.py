@@ -1,6 +1,5 @@
 import allure
 import requests
-import time
 from locators import OrderPageLocators
 from pages.base_page import BasePageBurgers
 from data import URLS, ENDPOINTS
@@ -24,7 +23,6 @@ class OrderPage(BasePageBurgers):
    @allure.step("Отправляем API POST-запрос на создание заказа")
    def create_order(self, headers, get_payload):
       response = requests.post(f'{URLS.BASE_URL}{ENDPOINTS.ENDPOINT_CREATE_ORDER}', data=get_payload, headers = headers)
-      time.sleep(2)
       return response.json()['order']['number']
 
    # Метод получения номера заказа и отображение его в разделе В работе

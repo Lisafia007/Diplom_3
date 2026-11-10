@@ -12,7 +12,7 @@ class IngredientsPage(BasePageBurgers):
       self.wait_element_invisibility(BasePageLocators.MODAL_OVERLAY)
       self.wait_element_to_be_clickable(IngredientsPageLocators.INGREDIENTS_LIST)
       ingredient = self.element(IngredientsPageLocators.INGREDIENTS_LIST)
-      self.driver.execute_script("arguments[0].click();", ingredient)
+      self.execute_script("arguments[0].click();", ingredient)
 
    # Проверка открытия окна с деталями ингредиента
    @allure.step("Проверяем, отображается ли окно с деталями ингредиента на странице")
@@ -30,7 +30,7 @@ class IngredientsPage(BasePageBurgers):
    @allure.step("Закрываем окно с деталями ингретиента, нажатием на крестик")
    def click_on_x(self):
       button_x = self.wait_element_to_be_clickable(IngredientsPageLocators.BUTTON_X)
-      self.driver.execute_script("arguments[0].click();", button_x)
+      self.execute_script("arguments[0].click();", button_x)
 
    # Метод проверки закрытия окна с деталями ингредиента
    @allure.step("Проверяем закрытие окна с деталями ингретиента после нажатием на крестик")
@@ -51,7 +51,7 @@ class IngredientsPage(BasePageBurgers):
       ingredient = self.element(IngredientsPageLocators.INGREDIENTS_LIST)
       add_zona = self.wait_element_visibility(IngredientsPageLocators.ADD_ZONA)
 
-      self.driver.execute_script("""
+      self.execute_script("""
          var source = arguments[0];
          var target = arguments[1];
 

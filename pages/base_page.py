@@ -1,5 +1,4 @@
 import allure
-import time
 from selenium.webdriver.support import expected_conditions
 from selenium.webdriver.support.wait import WebDriverWait
 
@@ -16,8 +15,8 @@ class BasePageBurgers():
       return WebDriverWait(self.driver, wait_time).until(expected_conditions.element_to_be_clickable(loc_path))
 
    def element(self, loc_path):
-      first_element = self.driver.find_elements(*loc_path)
-      return first_element[0]
+      return self.driver.find_element(*loc_path)
+      
 
    #Метод открытия страницы  
    @allure.step("Открываем url")
@@ -42,7 +41,7 @@ class BasePageBurgers():
 
    #Метод для ожидания исчезновения элемента с экрана
    @allure.step("Ожидаем исчезновения элемента с экрана")
-   def wait_element_invisibility(self, loc_path, wait_time=15):
+   def wait_element_invisibility(self, loc_path, wait_time=10):
       return WebDriverWait(self.driver, wait_time).until(
          expected_conditions.invisibility_of_element_located(loc_path))
 
@@ -50,4 +49,7 @@ class BasePageBurgers():
    @allure.step("Перезагружаем данные страницы")
    def refresh(self):
       self.driver.refresh()
-      time.sleep(2)
+
+   #Метод выполнение JavaScript скриптов
+   def execute_script(self, script, *args):
+      return self.driver.execute_script(script, *args)

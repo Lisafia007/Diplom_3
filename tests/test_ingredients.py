@@ -10,7 +10,7 @@ class TestIngredients:
    def test_click_ingredient_opens_popup_window(self, driver):
 
       ingredient_page = IngredientsPage(driver)
-      ingredient_page.driver.get(URLS.BASE_URL)
+      ingredient_page.open(URLS.BASE_URL)
       ingredient_page.click_ingrient() 
 
       assert ingredient_page.is_popup_window_displayed()
@@ -21,7 +21,7 @@ class TestIngredients:
    def test_close_ingredient_modal(self, driver):
       
       close_modal = IngredientsPage(driver)
-      close_modal.driver.get(URLS.BASE_URL)
+      close_modal.open(URLS.BASE_URL)
       close_modal.opens_modal()
       close_modal.click_on_x()
 
@@ -32,7 +32,7 @@ class TestIngredients:
    @allure.description("Добавляем ингредиент в заказ и следим за увеличением его счётчика")
    def test_add_ingredient_increases_counter(self, driver):
       count = IngredientsPage(driver)
-      count.driver.get(URLS.BASE_URL)
+      count.open(URLS.BASE_URL)
 
       initial_count = count.check_count()
       count.add_ingredient_to_order()

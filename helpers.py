@@ -20,8 +20,8 @@ def get_ingredients():
    return ingredients.json()
 
 # Формирование payload для создания заказа по индексу ингредиента
-def make_order_payload(index=4):
+def make_order_payload():
    ingredients_data = get_ingredients()
-   ing_id = ingredients_data['data'][index]['_id']
+   ing_id = ingredients_data['data'][4]['_id']
    return {"ingredients": [ing_id]}
 

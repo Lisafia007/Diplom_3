@@ -33,8 +33,8 @@ def get_token():
    requests.delete(f'{URLS.BASE_URL}{ENDPOINTS.ENDPOINT_USER_DELETION}', headers=headers)
 
 
-# Фикстура для получения payload для тела запроса создания заказа
-@pytest.fixture
-def get_payload():
-   return make_order_payload(index=4)
+# # Фикстура для получения payload для тела запроса создания заказа
+# @pytest.fixture
+# def get_payload():
+#    return make_order_payload(index=4)
    
